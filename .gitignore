@@ -1,0 +1,15 @@
+# Raw datasets (too large for Git; download from Oracle's Elixir)
+data/*.csv
+data/*.parquet
+
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
