@@ -111,20 +111,39 @@ def resolve_and_validate_args(
     return args
 
 
+def _clear_managed_outputs(outdir: Path) -> None:
+    """Remove previously generated CSVs and charts for all pair modes without touching subdirectories."""
+    charts_dir = outdir / "charts"
+    for mode in PAIR_MODES:
+        (outdir / f"{mode}_synergy.csv").unlink(missing_ok=True)
+        for chart_name in (f"{mode}_lift_scatter.png", f"{mode}_wr_scatter.png", f"{mode}_heatmap.png"):
+            (charts_dir / chart_name).unlink(missing_ok=True)
+
+
 def run_pipeline(args: argparse.Namespace) -> dict[str, Path]:
     """Execute cleaning, synergy calculation, CSV/chart export, and console reporting."""
     args = resolve_and_validate_args(args)
-
-    outdir = Path(args.outdir)
-    charts_dir = outdir / "charts"
-    outdir.mkdir(parents=True, exist_ok=True)
-    charts_dir.mkdir(parents=True, exist_ok=True)
 
     cleaned_df, audit = load_and_clean(
         csv_path=args.input,
         complete_only=args.complete_only,
         leagues=args.leagues,
     )
+
+    audit["run_config"] = {
+        "pair": args.pair,
+        "baseline": args.baseline,
+        "min_champ_games": args.min_champ_games,
+        "min_duo_games": args.min_duo_games,
+        "min_other_games": args.min_other_games,
+        "shrinkage_k": args.shrinkage_k,
+    }
+
+    outdir = Path(args.outdir)
+    charts_dir = outdir / "charts"
+    outdir.mkdir(parents=True, exist_ok=True)
+    charts_dir.mkdir(parents=True, exist_ok=True)
+    _clear_managed_outputs(outdir)
 
     audit_path = outdir / "data_audit.json"
     audit_path.write_text(json.dumps(audit, indent=2), encoding="utf-8")
@@ -154,10 +173,6 @@ def run_pipeline(args: argparse.Namespace) -> dict[str, Path]:
         lift_png = charts_dir / f"{mode}_lift_scatter.png"
         wr_png = charts_dir / f"{mode}_wr_scatter.png"
         heat_png = charts_dir / f"{mode}_heatmap.png"
-
-        # Remove stale charts from earlier runs in the same output directory.
-        for stale_path in (lift_png, wr_png, heat_png):
-            stale_path.unlink(missing_ok=True)
 
         if plot_lift_scatter(synergy_df, label, lift_png):
             artifacts[f"{mode}_lift_scatter"] = lift_png

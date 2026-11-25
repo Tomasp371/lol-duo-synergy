@@ -410,6 +410,92 @@ def test_rerun_with_zero_qualifying_pairs_clears_stale_charts(tmp_path: Path) ->
         assert not path.exists()
 
 
+def test_rerun_with_single_pair_clears_other_mode_outputs(tmp_path: Path) -> None:
+    rows = []
+    for i in range(5):
+        rows += _make_game_rows(f"M{i}", "Jinx", "Thresh", "Kai'Sa", "Nautilus", blue_win=1)
+        for side, win, mid, jng in (
+            ("Blue", 1, "Azir", "Vi"),
+            ("Red", 0, "Orianna", "Viego"),
+        ):
+            rows.append(
+                {
+                    "gameid": f"M{i}",
+                    "league": "LCK",
+                    "patch": "15.01",
+                    "side": side,
+                    "position": "mid",
+                    "champion": mid,
+                    "result": win,
+                    "gamelength": 1800,
+                    "datacompleteness": "complete",
+                    "golddiffat15": 150.0 if side == "Blue" else -150.0,
+                }
+            )
+            rows.append(
+                {
+                    "gameid": f"M{i}",
+                    "league": "LCK",
+                    "patch": "15.01",
+                    "side": side,
+                    "position": "jng",
+                    "champion": jng,
+                    "result": win,
+                    "gamelength": 1800,
+                    "datacompleteness": "complete",
+                    "golddiffat15": 100.0 if side == "Blue" else -100.0,
+                }
+            )
+    csv_path = tmp_path / "both_modes.csv"
+    pd.DataFrame(rows).to_csv(csv_path, index=False)
+
+    outdir = tmp_path / "out"
+    sub_keep = outdir / "tier1" / "keep.txt"
+    sub_keep.parent.mkdir(parents=True, exist_ok=True)
+    sub_keep.write_text("preserve me", encoding="utf-8")
+
+    first_args = SimpleNamespace(
+        input=str(csv_path),
+        pair="all",
+        min_champ_games=4,
+        min_duo_games=4,
+        shrinkage_k=10.0,
+        baseline="inclusive",
+        min_other_games=0,
+        leagues="all",
+        complete_only=False,
+        outdir=str(outdir),
+    )
+    first_artifacts = run_pipeline(first_args)
+    for key in (
+        "bot_sup_csv",
+        "bot_sup_lift_scatter",
+        "bot_sup_wr_scatter",
+        "bot_sup_heatmap",
+        "mid_jng_csv",
+        "mid_jng_lift_scatter",
+        "mid_jng_wr_scatter",
+        "mid_jng_heatmap",
+    ):
+        assert first_artifacts[key].exists()
+
+    second_args = SimpleNamespace(**vars(first_args))
+    second_args.pair = "bot_sup"
+    second_artifacts = run_pipeline(second_args)
+
+    assert second_artifacts["bot_sup_csv"].exists()
+    for key in ("bot_sup_lift_scatter", "bot_sup_wr_scatter", "bot_sup_heatmap"):
+        assert second_artifacts[key].exists()
+
+    for stale_key in ("mid_jng_csv", "mid_jng_lift_scatter", "mid_jng_wr_scatter", "mid_jng_heatmap"):
+        assert not first_artifacts[stale_key].exists()
+
+    assert sub_keep.exists()
+    assert sub_keep.read_text(encoding="utf-8") == "preserve me"
+    audit_data = json.loads(second_artifacts["audit"].read_text(encoding="utf-8"))
+    assert audit_data["run_config"]["pair"] == "bot_sup"
+
+
 def test_visualize_and_cli_smoke(tmp_path: Path) -> None:
     rows = []
     for i in range(6):
