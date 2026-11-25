@@ -28,6 +28,8 @@ TIER1_LEAGUES: tuple[str, ...] = (
     "LEC",
     "LCS",
     "LTA",
+    "LTA N",
+    "LTA S",
     "LTAN",
     "LTAS",
     "MSI",
@@ -76,49 +78,59 @@ def clean_match_data(
         work[col] = _normalize_text_column(work[col], lowercase=True)
 
     # Drop team summary rows (and any other non-player positions), keeping null positions for null audit.
-    non_player_mask = work["position"].notna() & ~work["position"].isin(PLAYER_POSITIONS)
-    dropped_team_rows = int(non_player_mask.sum())
+    non_player_mask = (work["position"].notna() & ~work["position"].isin(PLAYER_POSITIONS)).fillna(False)
+    before = len(work)
     work = work.loc[~non_player_mask].copy()
+    dropped_team_rows = int(before - len(work))
 
     # Drop rows missing core identifiers or outcome/duration fields.
-    null_core_mask = work[list(CORE_NON_NULL_COLUMNS)].isna().any(axis=1)
-    dropped_null_core_rows = int(null_core_mask.sum())
+    null_core_mask = work[list(CORE_NON_NULL_COLUMNS)].isna().any(axis=1).fillna(False)
+    before = len(work)
     work = work.loc[~null_core_mask].copy()
+    dropped_null_core_rows = int(before - len(work))
 
     # Coerce numeric columns and filter remakes or malformed results/durations.
     work["result"] = pd.to_numeric(work["result"], errors="coerce")
     work["gamelength"] = pd.to_numeric(work["gamelength"], errors="coerce")
     work["golddiffat15"] = pd.to_numeric(work["golddiffat15"], errors="coerce")
 
-    valid_outcome_mask = work["result"].isin([0, 1]) & work["gamelength"].notna() & (work["gamelength"] >= min_gamelength)
-    dropped_remake_rows = int((~valid_outcome_mask).sum())
+    valid_outcome_mask = (
+        work["result"].isin([0, 1]) & work["gamelength"].notna() & (work["gamelength"] >= min_gamelength)
+    ).fillna(False)
+    before = len(work)
     work = work.loc[valid_outcome_mask].copy()
+    dropped_remake_rows = int(before - len(work))
     work["result"] = work["result"].astype(int)
 
     # Optionally restrict to rows flagged as "complete" by Oracle's Elixir.
     dropped_incomplete_rows = 0
     if complete_only:
-        complete_mask = work["datacompleteness"] == "complete"
-        dropped_incomplete_rows = int((~complete_mask).sum())
+        complete_mask = work["datacompleteness"].eq("complete").fillna(False)
+        before = len(work)
         work = work.loc[complete_mask].copy()
+        dropped_incomplete_rows = int(before - len(work))
 
     # Drop entire matches containing duplicate (gameid, side, position) entries.
-    dup_mask = work.duplicated(subset=["gameid", "side", "position"], keep=False)
+    dup_mask = work.duplicated(subset=["gameid", "side", "position"], keep=False).fillna(False)
     corrupt_gameids = work.loc[dup_mask, "gameid"].dropna().unique()
     dropped_corrupt_gameids = int(len(corrupt_gameids))
     if dropped_corrupt_gameids > 0:
-        before_corrupt = len(work)
-        work = work.loc[~work["gameid"].isin(corrupt_gameids)].copy()
-        dropped_corrupt_rows = int(before_corrupt - len(work))
+        before = len(work)
+        work = work.loc[~work["gameid"].isin(corrupt_gameids).fillna(False)].copy()
+        dropped_corrupt_rows = int(before - len(work))
     else:
         dropped_corrupt_rows = 0
 
     # Optionally restrict to Tier-1 leagues.
     filtered_non_tier1_rows = 0
     if leagues == "tier1":
-        tier1_mask = work["league"].fillna("").str.upper().isin(TIER1_LEAGUES)
-        filtered_non_tier1_rows = int((~tier1_mask).sum())
+        normalized_league = (
+            work["league"].fillna("").astype(str).str.upper().str.replace(r"\s+", " ", regex=True).str.strip()
+        )
+        tier1_mask = normalized_league.isin(TIER1_LEAGUES)
+        before = len(work)
         work = work.loc[tier1_mask].copy()
+        filtered_non_tier1_rows = int(before - len(work))
 
     matched_leagues = sorted(work["league"].dropna().astype(str).unique().tolist())
     unique_games = int(work["gameid"].nunique())

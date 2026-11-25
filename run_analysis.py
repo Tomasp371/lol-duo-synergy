@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 from src.clean import load_and_clean
-from src.synergy import PAIR_MODES, compute_synergy, format_markdown_table
+from src.synergy import BASELINE_MODES, PAIR_MODES, compute_synergy, format_markdown_table
 from src.visualize import plot_lift_scatter, plot_synergy_heatmap, plot_wr_scatter
 
 PAIR_LABELS: dict[str, str] = {
@@ -44,7 +45,19 @@ def build_parser() -> argparse.ArgumentParser:
         "--shrinkage-k",
         type=float,
         default=20.0,
-        help="Empirical-Bayes shrinkage constant k (default: 20.0).",
+        help="Empirical-Bayes shrinkage constant k >= 0 (default: 20.0).",
+    )
+    parser.add_argument(
+        "--baseline",
+        choices=list(BASELINE_MODES),
+        default="leave_pair_out",
+        help="Individual baseline mode: 'leave_pair_out' (default) or 'inclusive'.",
+    )
+    parser.add_argument(
+        "--min-other-games",
+        type=int,
+        default=None,
+        help="Minimum games each champion must play with other partners (default: 10 for leave_pair_out, 0 for inclusive).",
     )
     parser.add_argument(
         "--leagues",
@@ -65,8 +78,43 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def resolve_and_validate_args(
+    args: argparse.Namespace,
+    parser: argparse.ArgumentParser | None = None,
+) -> argparse.Namespace:
+    """Resolve default --min-other-games and validate numeric/mode CLI arguments."""
+    baseline = getattr(args, "baseline", "leave_pair_out")
+    min_other = getattr(args, "min_other_games", None)
+    if min_other is None:
+        min_other = 10 if baseline == "leave_pair_out" else 0
+    args.baseline = baseline
+    args.min_other_games = min_other
+
+    errors: list[str] = []
+    if not math.isfinite(args.shrinkage_k) or args.shrinkage_k < 0.0:
+        errors.append(f"--shrinkage-k must be a finite number >= 0 (got {args.shrinkage_k}).")
+    if args.min_champ_games < 1:
+        errors.append(f"--min-champ-games must be >= 1 (got {args.min_champ_games}).")
+    if args.min_duo_games < 1:
+        errors.append(f"--min-duo-games must be >= 1 (got {args.min_duo_games}).")
+    if baseline == "leave_pair_out" and min_other < 1:
+        errors.append(f"--min-other-games must be >= 1 when --baseline is 'leave_pair_out' (got {min_other}).")
+    if baseline == "inclusive" and min_other < 0:
+        errors.append(f"--min-other-games must be >= 0 when --baseline is 'inclusive' (got {min_other}).")
+
+    if errors:
+        msg = " ".join(errors)
+        if parser is not None:
+            parser.error(msg)
+        raise ValueError(msg)
+
+    return args
+
+
 def run_pipeline(args: argparse.Namespace) -> dict[str, Path]:
     """Execute cleaning, synergy calculation, CSV/chart export, and console reporting."""
+    args = resolve_and_validate_args(args)
+
     outdir = Path(args.outdir)
     charts_dir = outdir / "charts"
     outdir.mkdir(parents=True, exist_ok=True)
@@ -95,6 +143,8 @@ def run_pipeline(args: argparse.Namespace) -> dict[str, Path]:
             min_champ_games=args.min_champ_games,
             min_duo_games=args.min_duo_games,
             shrinkage_k=args.shrinkage_k,
+            baseline_mode=args.baseline,
+            min_other_games=args.min_other_games,
         )
 
         csv_out = outdir / f"{mode}_synergy.csv"
@@ -104,6 +154,10 @@ def run_pipeline(args: argparse.Namespace) -> dict[str, Path]:
         lift_png = charts_dir / f"{mode}_lift_scatter.png"
         wr_png = charts_dir / f"{mode}_wr_scatter.png"
         heat_png = charts_dir / f"{mode}_heatmap.png"
+
+        # Remove stale charts from earlier runs in the same output directory.
+        for stale_path in (lift_png, wr_png, heat_png):
+            stale_path.unlink(missing_ok=True)
 
         if plot_lift_scatter(synergy_df, label, lift_png):
             artifacts[f"{mode}_lift_scatter"] = lift_png
@@ -115,7 +169,7 @@ def run_pipeline(args: argparse.Namespace) -> dict[str, Path]:
         print(f"\n=== {label} ({len(synergy_df)} eligible duos) ===")
         print("\nTop 10 Positive-Lift Duos:")
         print(format_markdown_table(synergy_df, top_n=10, ascending=False))
-        print("\nBottom 10 Anti-Synergy / Trap Duos:")
+        print("\nBottom 10 Negative-Lift Duos:")
         print(format_markdown_table(synergy_df, top_n=10, ascending=True))
 
     return artifacts
@@ -124,6 +178,7 @@ def run_pipeline(args: argparse.Namespace) -> dict[str, Path]:
 def main() -> None:
     parser = build_parser()
     args = parser.parse_args()
+    resolve_and_validate_args(args, parser=parser)
     run_pipeline(args)
 
 

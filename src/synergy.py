@@ -11,6 +11,8 @@ PAIR_MODES: dict[str, tuple[str, str]] = {
     "mid_jng": ("mid", "jng"),
 }
 
+BASELINE_MODES: tuple[str, ...] = ("leave_pair_out", "inclusive")
+
 SYNERGY_COLUMNS: list[str] = [
     "duo",
     "champion_a",
@@ -30,6 +32,10 @@ SYNERGY_COLUMNS: list[str] = [
     "gd15_coverage",
     "champ_a_games",
     "champ_b_games",
+    "other_games_a",
+    "other_games_b",
+    "co_pick_share_a",
+    "co_pick_share_b",
 ]
 
 
@@ -74,21 +80,30 @@ def pair_duos(df: pd.DataFrame, pair_mode: str) -> pd.DataFrame:
 
 
 def _compute_role_baselines(df: pd.DataFrame, position: str, suffix: str) -> pd.DataFrame:
-    """Compute individual champion games and winrate in a specific role."""
+    """Compute individual champion games, wins, and winrate in a specific role."""
     role_df = df.loc[df["position"] == position]
     if role_df.empty:
-        return pd.DataFrame(columns=[f"champion_{suffix}", f"champ_{suffix}_games", f"baseline_wr_{suffix}"])
+        return pd.DataFrame(
+            columns=[
+                f"champion_{suffix}",
+                f"champ_{suffix}_games",
+                f"champ_{suffix}_wins",
+                f"baseline_wr_{suffix}",
+            ]
+        )
 
     grouped = (
         role_df.groupby("champion", as_index=False)
         .agg(
             games=("result", "count"),
+            wins=("result", "sum"),
             wr=("result", "mean"),
         )
         .rename(
             columns={
                 "champion": f"champion_{suffix}",
                 "games": f"champ_{suffix}_games",
+                "wins": f"champ_{suffix}_wins",
                 "wr": f"baseline_wr_{suffix}",
             }
         )
@@ -102,10 +117,24 @@ def compute_synergy(
     min_champ_games: int = 30,
     min_duo_games: int = 15,
     shrinkage_k: float = 20.0,
+    baseline_mode: str = "leave_pair_out",
+    min_other_games: int = 10,
 ) -> pd.DataFrame:
     """Compute duo pick rate, expected winrate, raw/smoothed synergy lift, and GD@15 stats."""
     if pair_mode not in PAIR_MODES:
         raise ValueError(f"Unsupported pair_mode '{pair_mode}'. Choose from: {', '.join(PAIR_MODES)}")
+    if baseline_mode not in BASELINE_MODES:
+        raise ValueError(f"Unsupported baseline_mode '{baseline_mode}'. Choose from: {', '.join(BASELINE_MODES)}")
+    if min_champ_games < 1:
+        raise ValueError(f"min_champ_games must be >= 1, got {min_champ_games}.")
+    if min_duo_games < 1:
+        raise ValueError(f"min_duo_games must be >= 1, got {min_duo_games}.")
+    if not math.isfinite(shrinkage_k) or shrinkage_k < 0.0:
+        raise ValueError(f"shrinkage_k must be a finite number >= 0, got {shrinkage_k}.")
+    if baseline_mode == "leave_pair_out" and min_other_games < 1:
+        raise ValueError(f"min_other_games must be >= 1 when baseline_mode='leave_pair_out', got {min_other_games}.")
+    if baseline_mode == "inclusive" and min_other_games < 0:
+        raise ValueError(f"min_other_games must be >= 0 when baseline_mode='inclusive', got {min_other_games}.")
 
     pos_a, pos_b = PAIR_MODES[pair_mode]
     base_a = _compute_role_baselines(df, pos_a, "a")
@@ -128,15 +157,27 @@ def compute_synergy(
     )
 
     agg = agg.merge(base_a, on="champion_a", how="left").merge(base_b, on="champion_b", how="left")
+    agg["other_games_a"] = agg["champ_a_games"] - agg["games"]
+    agg["other_games_b"] = agg["champ_b_games"] - agg["games"]
+    agg["other_wins_a"] = agg["champ_a_wins"] - agg["wins"]
+    agg["other_wins_b"] = agg["champ_b_wins"] - agg["wins"]
+    agg["co_pick_share_a"] = agg["games"] / agg["champ_a_games"]
+    agg["co_pick_share_b"] = agg["games"] / agg["champ_b_games"]
 
     eligible = agg.loc[
         (agg["champ_a_games"] >= min_champ_games)
         & (agg["champ_b_games"] >= min_champ_games)
         & (agg["games"] >= min_duo_games)
+        & (agg["other_games_a"] >= min_other_games)
+        & (agg["other_games_b"] >= min_other_games)
     ].copy()
 
     if eligible.empty:
         return pd.DataFrame(columns=SYNERGY_COLUMNS)
+
+    if baseline_mode == "leave_pair_out":
+        eligible["baseline_wr_a"] = eligible["other_wins_a"] / eligible["other_games_a"]
+        eligible["baseline_wr_b"] = eligible["other_wins_b"] / eligible["other_games_b"]
 
     eligible["duo"] = eligible["champion_a"].astype(str) + " + " + eligible["champion_b"].astype(str)
     eligible["pick_rate"] = (eligible["games"] / float(total_team_games)) * 100.0
