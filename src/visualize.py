@@ -10,7 +10,35 @@ matplotlib.use("Agg")
 
 from matplotlib.colors import TwoSlopeNorm
 import matplotlib.pyplot as plt
+from matplotlib.ticker import NullFormatter
 import pandas as pd
+
+CANDIDATE_LOG_TICKS: tuple[int, ...] = (1, 2, 3, 5, 10, 15, 30, 60, 120, 300, 600, 1200, 2500, 5000)
+
+
+def _configure_games_log_xaxis(ax: plt.Axes, games: pd.Series) -> None:
+    """Configure a data-fitted log-scale X-axis with clean integer ticks."""
+    ax.set_xscale("log")
+    min_games = max(1.0, float(games.min()))
+    max_games = max(min_games, float(games.max()))
+
+    if min_games == max_games:
+        low, high = min_games * 0.75, max_games * 1.35
+    else:
+        low, high = min_games * 0.88, max_games * 1.12
+
+    candidates = list(CANDIDATE_LOG_TICKS)
+    while candidates[-1] < high:
+        candidates.append(candidates[-1] * 2)
+
+    ticks = [t for t in candidates if low <= t <= high]
+    if len(ticks) < 2:
+        ticks = sorted({int(round(min_games)), int(round(max_games))} | set(ticks))
+
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([str(t) for t in ticks])
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.set_xlim(low, high)
 
 
 def _make_diverging_norm(values: pd.Series, center: float = 0.0) -> TwoSlopeNorm:
@@ -24,14 +52,14 @@ def _make_diverging_norm(values: pd.Series, center: float = 0.0) -> TwoSlopeNorm
 
 
 def _select_standout_indices(synergy_df: pd.DataFrame) -> list[int]:
-    """Select top 5 lift, bottom 5 lift, and top 3 pick rate row indices without duplicates."""
+    """Select top 5 lift, bottom 5 lift, and top 3 games-played row indices without duplicates."""
     top_lift = synergy_df.nlargest(5, "smoothed_lift").index.tolist()
     bot_lift = synergy_df.nsmallest(5, "smoothed_lift").index.tolist()
-    top_pick = synergy_df.nlargest(3, "pick_rate").index.tolist()
+    top_games = synergy_df.nlargest(3, "games").index.tolist()
 
     seen: set[int] = set()
     ordered: list[int] = []
-    for idx in top_lift + bot_lift + top_pick:
+    for idx in top_lift + bot_lift + top_games:
         if idx not in seen:
             seen.add(idx)
             ordered.append(idx)
@@ -63,7 +91,7 @@ def _annotate_points(
 
 
 def plot_lift_scatter(synergy_df: pd.DataFrame, pair_label: str, out_path: Path) -> bool:
-    """Plot Pick Rate vs. Smoothed Synergy Lift, colored by combined GD@15."""
+    """Plot Games Played Together (log scale) vs. Smoothed Synergy Lift, colored by combined GD@15."""
     if synergy_df.empty:
         return False
 
@@ -77,7 +105,7 @@ def plot_lift_scatter(synergy_df: pd.DataFrame, pair_label: str, out_path: Path)
     if gd15.notna().any():
         norm = _make_diverging_norm(gd15, center=0.0)
         scatter = ax.scatter(
-            synergy_df["pick_rate"],
+            synergy_df["games"],
             y_vals,
             c=gd15.fillna(0.0),
             cmap="RdBu",
@@ -91,7 +119,7 @@ def plot_lift_scatter(synergy_df: pd.DataFrame, pair_label: str, out_path: Path)
         cbar.set_label("Avg Combined Gold Diff @ 15")
     else:
         ax.scatter(
-            synergy_df["pick_rate"],
+            synergy_df["games"],
             y_vals,
             color="#2563eb",
             s=65,
@@ -101,10 +129,11 @@ def plot_lift_scatter(synergy_df: pd.DataFrame, pair_label: str, out_path: Path)
         )
 
     ax.axhline(0.0, color="#4b5563", linestyle="--", linewidth=1.1, label="0% Lift (Expected Baseline)")
-    _annotate_points(ax, synergy_df, _select_standout_indices(synergy_df), "pick_rate", y_vals)
+    _configure_games_log_xaxis(ax, synergy_df["games"])
+    _annotate_points(ax, synergy_df, _select_standout_indices(synergy_df), "games", y_vals)
 
-    ax.set_title(f"{pair_label}: Pick Rate vs. Smoothed Synergy Lift", fontsize=13, fontweight="bold")
-    ax.set_xlabel("Duo Pick Rate (% of Team-Games)")
+    ax.set_title(f"{pair_label}: Games Together vs. Smoothed Synergy Lift", fontsize=13, fontweight="bold")
+    ax.set_xlabel("Games Played Together (log scale)")
     ax.set_ylabel("Smoothed Synergy Lift (Percentage Points)")
     ax.grid(True, linestyle=":", alpha=0.5)
     ax.legend(loc="best", frameon=True)
@@ -115,7 +144,7 @@ def plot_lift_scatter(synergy_df: pd.DataFrame, pair_label: str, out_path: Path)
 
 
 def plot_wr_scatter(synergy_df: pd.DataFrame, pair_label: str, out_path: Path) -> bool:
-    """Plot Pick Rate vs. Actual Winrate, colored by Smoothed Synergy Lift."""
+    """Plot Games Played Together (log scale) vs. Actual Winrate, colored by Smoothed Synergy Lift."""
     if synergy_df.empty:
         return False
 
@@ -128,7 +157,7 @@ def plot_wr_scatter(synergy_df: pd.DataFrame, pair_label: str, out_path: Path) -
     norm = _make_diverging_norm(lift_pct, center=0.0)
 
     scatter = ax.scatter(
-        synergy_df["pick_rate"],
+        synergy_df["games"],
         y_vals,
         c=lift_pct,
         cmap="coolwarm",
@@ -142,10 +171,11 @@ def plot_wr_scatter(synergy_df: pd.DataFrame, pair_label: str, out_path: Path) -
     cbar.set_label("Smoothed Synergy Lift (pp)")
 
     ax.axhline(50.0, color="#4b5563", linestyle="--", linewidth=1.1, label="50% Winrate")
-    _annotate_points(ax, synergy_df, _select_standout_indices(synergy_df), "pick_rate", y_vals)
+    _configure_games_log_xaxis(ax, synergy_df["games"])
+    _annotate_points(ax, synergy_df, _select_standout_indices(synergy_df), "games", y_vals)
 
-    ax.set_title(f"{pair_label}: Pick Rate vs. Actual Winrate", fontsize=13, fontweight="bold")
-    ax.set_xlabel("Duo Pick Rate (% of Team-Games)")
+    ax.set_title(f"{pair_label}: Games Together vs. Actual Winrate", fontsize=13, fontweight="bold")
+    ax.set_xlabel("Games Played Together (log scale)")
     ax.set_ylabel("Actual Winrate (%)")
     ax.grid(True, linestyle=":", alpha=0.5)
     ax.legend(loc="best", frameon=True)

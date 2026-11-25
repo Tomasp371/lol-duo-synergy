@@ -66,7 +66,7 @@ Once you run `run_analysis.py` on the downloaded Oracle's Elixir dataset, paste 
 ### Bot + Support Synergy Overview
 ```markdown
 ![Bot + Support Synergy Lift Scatter](outputs/charts/bot_sup_lift_scatter.png)
-![Bot + Support Pick Rate vs Winrate](outputs/charts/bot_sup_wr_scatter.png)
+![Bot + Support Games Together vs Winrate](outputs/charts/bot_sup_wr_scatter.png)
 ![Bot + Support Top-10 Synergy Heatmap](outputs/charts/bot_sup_heatmap.png)
 ```
 

@@ -14,7 +14,7 @@ import pytest
 from run_analysis import run_pipeline
 from src.clean import clean_match_data
 from src.synergy import compute_synergy
-from src.visualize import plot_lift_scatter, plot_synergy_heatmap, plot_wr_scatter
+from src.visualize import _configure_games_log_xaxis, plot_lift_scatter, plot_synergy_heatmap, plot_wr_scatter
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -544,3 +544,31 @@ def test_visualize_and_cli_smoke(tmp_path: Path) -> None:
     assert plot_wr_scatter(nan_df, "Bot + Support", tmp_path / "nan_wr.png")
     assert plot_synergy_heatmap(nan_df, "Bot + Support", tmp_path / "nan_heat.png")
     assert nan_png.stat().st_size > 0
+
+
+def test_scatter_uses_log_games_axis_with_expected_ticks() -> None:
+    import matplotlib.pyplot as plt
+
+    # Tight fit: [15..180] does not stretch out to unused 300 tick.
+    fig, ax = plt.subplots()
+    _configure_games_log_xaxis(ax, pd.Series([15, 42, 180]))
+    assert ax.get_xscale() == "log"
+    assert [int(t) for t in ax.get_xticks()] == [15, 30, 60, 120]
+    low, high = ax.get_xlim()
+    assert low < 15.0
+    assert high < 220.0
+    plt.close(fig)
+
+    # Full range up to 310 includes 300 tick cleanly.
+    fig_full, ax_full = plt.subplots()
+    _configure_games_log_xaxis(ax_full, pd.Series([15, 80, 310]))
+    assert [int(t) for t in ax_full.get_xticks()] == [15, 30, 60, 120, 300]
+    assert [lbl.get_text() for lbl in ax_full.get_xticklabels()] == ["15", "30", "60", "120", "300"]
+    plt.close(fig_full)
+
+    # Tier-1 range [10..85] fits tightly around [10, 15, 30, 60].
+    fig_t1, ax_t1 = plt.subplots()
+    _configure_games_log_xaxis(ax_t1, pd.Series([10, 25, 85]))
+    assert [int(t) for t in ax_t1.get_xticks()] == [10, 15, 30, 60]
+    assert ax_t1.get_xlim()[1] < 105.0
+    plt.close(fig_t1)
