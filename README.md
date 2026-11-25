@@ -17,7 +17,7 @@ To keep tiny samples from polluting rankings, duos must pass **two** thresholds:
 ### Key Formulas
 
 - **Expected Baseline Winrate:**
-  $$\text{Expected WR}_{A,B} = \operatorname{clip}\!\left(\text{WR}_A + \text{WR}_B - 0.50,\ 0,\ 1\right)$$
+  $$\text{Expected WR}_{A,B} = \mathrm{clip}\left(\text{WR}_A + \text{WR}_B - 0.50,\ 0,\ 1\right)$$
 - **Raw Synergy Lift:**
   $$\text{Raw Lift}_{A,B} = \text{Actual Duo WR}_{A,B} - \text{Expected WR}_{A,B}$$
 - **Bayesian-Smoothed Lift** (shrinks noisy small-sample pairs toward `0%`, default $k = 20$):
