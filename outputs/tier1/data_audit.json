@@ -1,0 +1,30 @@
+{
+  "raw_rows": 119412,
+  "dropped_team_rows": 19902,
+  "dropped_null_core_rows": 0,
+  "dropped_remake_rows": 0,
+  "dropped_incomplete_rows": 0,
+  "dropped_corrupt_gameids": 0,
+  "dropped_corrupt_rows": 0,
+  "filtered_non_tier1_rows": 79280,
+  "clean_rows": 20230,
+  "unique_games": 2023,
+  "leagues_filter": "tier1",
+  "complete_only": false,
+  "matched_leagues": [
+    "LCK",
+    "LCS",
+    "LEC",
+    "LPL",
+    "MSI",
+    "WLDs"
+  ],
+  "run_config": {
+    "pair": "all",
+    "baseline": "leave_pair_out",
+    "min_champ_games": 30,
+    "min_duo_games": 10,
+    "min_other_games": 10,
+    "shrinkage_k": 20.0
+  }
+}
