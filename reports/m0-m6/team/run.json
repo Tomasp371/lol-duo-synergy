@@ -1,0 +1,126 @@
+{
+  "validation_start": "2022-01-01",
+  "test_start": "2025-01-01",
+  "development_games": 33782,
+  "development_weeks": 149,
+  "m2_c": 0.01,
+  "half_life": 8,
+  "elo_k": 20,
+  "elo_scale": 400,
+  "annual_carry": 0.5,
+  "calibration_c": 1.0,
+  "coefficients": {
+    "team": {
+      "intercept": 0.11527950405453065,
+      "elo_gap": 2.6793734603993737
+    },
+    "team_picks": {
+      "intercept": 0.10376968827056571,
+      "elo_gap": 2.653993441686149,
+      "pick_logit": 1.0675182659788927
+    },
+    "team_interactions": {
+      "intercept": 0.1040806223754448,
+      "elo_gap": 2.653804646330674,
+      "pick_logit": 1.0181311397860529,
+      "interaction_logit": 0.40104976494305156
+    }
+  },
+  "extended_sha256": {
+    "development.csv": "8a1e3cafaf7db9907594c90d674e865034f061402b51008a7158796cc10df023",
+    "predictions.csv": "dec310e40c1ec6ee1f90e5b330ae689b3117da8400badeb7968690deb64ac3b3"
+  },
+  "sources": [
+    {
+      "file": "2014_LoL_esports_match_data_from_OraclesElixir.csv",
+      "sha256": "d72e733ce890f95b2ff58eba7470827e6806ee9773f13341b559e403f290bea0",
+      "games": 739,
+      "excluded": 179,
+      "rows": 11016
+    },
+    {
+      "file": "2015_LoL_esports_match_data_from_OraclesElixir.csv",
+      "sha256": "0b7a0a4e75ad388968e15e00e2bfceebd70ae6de34982ab4b8f7f4f55d088d8f",
+      "games": 1812,
+      "excluded": 3,
+      "rows": 21780
+    },
+    {
+      "file": "2016_LoL_esports_match_data_from_OraclesElixir.csv",
+      "sha256": "d3c9c3d524c948db9c2c03306eca2dc6c2f1f6f0909d1f7d6bcc3c3dc303d53b",
+      "games": 3913,
+      "excluded": 301,
+      "rows": 50568
+    },
+    {
+      "file": "2017_LoL_esports_match_data_from_OraclesElixir.csv",
+      "sha256": "9fa5bc860254551d89b64d3193ddf6dd903b1ec125bdf2b083c2c5325244abb4",
+      "games": 5306,
+      "excluded": 198,
+      "rows": 66048
+    },
+    {
+      "file": "2018_LoL_esports_match_data_from_OraclesElixir.csv",
+      "sha256": "082b0b040060b9d636e4eadb6353e65827f41e0152a515687a069103722c3027",
+      "games": 6734,
+      "excluded": 1,
+      "rows": 80820
+    },
+    {
+      "file": "2019_LoL_esports_match_data_from_OraclesElixir.csv",
+      "sha256": "fd8e271c38d11c054e6e588b25d275a9648407e3443a14562fa0868fcab44076",
+      "games": 8125,
+      "excluded": 0,
+      "rows": 97500
+    },
+    {
+      "file": "2020_LoL_esports_match_data_from_OraclesElixir.csv",
+      "sha256": "4c271d944d3747fc26177aeac733069e5568026e16ace799f8895e3bddacd358",
+      "games": 9733,
+      "excluded": 13,
+      "rows": 116952
+    },
+    {
+      "file": "2021_LoL_esports_match_data_from_OraclesElixir.csv",
+      "sha256": "bf1b54172f7d3af8177fbbf880bdbe07acb791159164331f6e7015e18a542054",
+      "games": 12287,
+      "excluded": 11,
+      "rows": 147576
+    },
+    {
+      "file": "2022_LoL_esports_match_data_from_OraclesElixir.csv",
+      "sha256": "76b7cb8afc1c65c7e220053b1c5296c593e00c3a6dfaee4ef47373aa64b42a0a",
+      "games": 12499,
+      "excluded": 20,
+      "rows": 150228
+    },
+    {
+      "file": "2023_LoL_esports_match_data_from_OraclesElixir.csv",
+      "sha256": "efe4d2abe53ec3a19c77196a1a132ee88864f317b1791e544ca9e0077fd47050",
+      "games": 11092,
+      "excluded": 6,
+      "rows": 133176
+    },
+    {
+      "file": "2024_LoL_esports_match_data_from_OraclesElixir.csv",
+      "sha256": "a2c67680a53c73622cc974db4f534e49e44cc11dab2e5fd5ecfae421f772d865",
+      "games": 10191,
+      "excluded": 13,
+      "rows": 122448
+    },
+    {
+      "file": "2025_LoL_esports_match_data_from_OraclesElixir.csv",
+      "sha256": "882245414e94e13a9c70f14ed1047a36bffe2279f29526bffe884130d4aaf592",
+      "games": 10034,
+      "excluded": 10,
+      "rows": 120528
+    },
+    {
+      "file": "2026_LoL_esports_match_data_from_OraclesElixir.csv",
+      "sha256": "3f72aeed1fcaf7cfa4eb1ce1da3cf363c1242d66b930b5dd9b7b42cc7783ed17",
+      "games": 9966,
+      "excluded": 0,
+      "rows": 119592
+    }
+  ]
+}

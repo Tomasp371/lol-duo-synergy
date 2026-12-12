@@ -15,10 +15,10 @@ def losses(truth, p):
     return -np.where(truth, np.log(p), np.log1p(-p))
 
 
-def scores(pred):
+def scores(pred, models=MODELS):
     y = pred.blue_win.to_numpy()
     rows = []
-    for name in MODELS:
+    for name in models:
         p = pred[name].to_numpy()
         rows.append(
             {
@@ -34,9 +34,9 @@ def scores(pred):
     return pd.DataFrame(rows)
 
 
-def calibration(pred):
+def calibration(pred, models=MODELS):
     rows = []
-    for model in MODELS:
+    for model in models:
         # Five percentage point bins. Include 1.0 in the final bin.
         for i, group in pred.groupby((pred[model] * 20).astype(int).clip(upper=19)):
             rows.append(
@@ -52,17 +52,19 @@ def calibration(pred):
     return pd.DataFrame(rows)
 
 
-def comparisons(pred, unit="series", draws=2000, seed=371):
+def comparisons(pred, unit="series", draws=2000, seed=371, pairs=None):
     """Paired cluster bootstrap. Positive differences favor the candidate."""
     y = pred.blue_win.to_numpy()
     results = {}
-    for baseline, candidate in [
-        ("M0", "M1"),
-        ("M0", "M2"),
-        ("M1", "M2"),
-        ("recent_side", "M2"),
-        ("M0", "recent_side"),
-    ]:
+    if pairs is None:
+        pairs = [
+            ("M0", "M1"),
+            ("M0", "M2"),
+            ("M1", "M2"),
+            ("recent_side", "M2"),
+            ("M0", "recent_side"),
+        ]
+    for baseline, candidate in pairs:
         b = pred[baseline].to_numpy()
         c = pred[candidate].to_numpy()
         results[baseline, candidate, "log_loss"] = losses(y, b) - losses(y, c)

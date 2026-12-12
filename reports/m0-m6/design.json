@@ -1,0 +1,27 @@
+{
+  "strength": {
+    "m1_c": 0.01,
+    "m2_c": 0.01,
+    "half_life": 8
+  },
+  "interactions": {
+    "M3": {
+      "rank": 4,
+      "shrink": 0.25
+    },
+    "M4": {
+      "rank": 4,
+      "shrink": 0.05
+    },
+    "M5": {
+      "rank": 4,
+      "shrink": 0.125
+    }
+  },
+  "sampler": {
+    "chains": 4,
+    "warmup": 96,
+    "draws": 384,
+    "seed": 371
+  }
+}

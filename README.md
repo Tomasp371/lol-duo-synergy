@@ -1,6 +1,8 @@
 # League of Legends Pro-Play Duo Synergy & Winrate Lift Analyzer
 
-**Forecasting branch** · [Run the M0–M2 models and inspect the 20,000-game test](reports/m0-m2/README.md). The patch-weighted model predicted 55.145% of winners correctly. The original duo analysis follows below.
+**Forecasting branch** · [M0–M6 results on 20,000 professional games](reports/m0-m6/README.md) · [Score a draft or reproduce the replay](reports/m0-m6/METHODS.md) · [Original baselines](reports/m0-m2/README.md)
+
+Patch-weighted champion picks predicted 55.145% of winners. Adding those picks to a historical team rating raised accuracy from 61.825% to 62.455%. The original duo analysis follows below.
 
 Quantifies which **Bot + Support** and **Mid + Jungle** champion pairings in professional League of Legends outperform their champions' winrates with *other* partners—and which combinations underperform their individual baselines.
 

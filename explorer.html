@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Draft replay · League of Legends</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152737;--soft:#576974;--line:#d9ddea;--blue:#1862af;--red:#b64534;--accent:#5645bc}
+body{margin:0;background:#f2f3f8;color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main, header>div{width:min(1110px,94%);margin:auto}
+header{background:#122737;color:white;padding:28px 0 54px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.05em;line-height:1.15;margin:5px 0}
+h2{font-size:19px;letter-spacing:-.02em}
+small,.muted{color:var(--soft);font-size:13px}
+header p{color:#c9dadd;font-size:14px}
+.kicker,label{font-weight:700;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
+header .kicker{color:#c5bcff}
+main{margin-top:-32px;padding-bottom:40px}
+section,details{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 10px #16313906}
+section{padding:20px;min-width:0}
+button,select,summary{font:inherit;cursor:pointer;color:inherit}
+button,select{background:#fff;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px}
+select{display:block;margin-top:4px;color:var(--ink);width:100%;min-width:0;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;text-overflow:ellipsis}
+button:disabled{opacity:.4;cursor:default}
+button:hover:enabled{background:#f2f1ff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+label{display:block;min-width:0}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.filters,.layout,.stats,.sides{display:grid;gap:14px}
+.filters{grid-template-columns:1fr 1fr 1.5fr 1.2fr 1.2fr}
+#clear,#back{font-weight:650;color:var(--accent);border:none;padding:0 8px}
+#back{display:none}
+.stats{grid-template-columns:1fr 1fr 1fr 2fr;margin-top:18px;border-top:1px solid var(--line);padding-top:15px;align-items:center}
+#sideRate{margin-top:14px;font-weight:600;color:var(--accent)}
+.stats b{display:block;font-size:24px;letter-spacing:-.04em}
+.layout{grid-template-columns:minmax(320px,2fr) 3fr;margin:14px 0;align-items:start}
+#list{margin:10px -8px}
+.game{display:block;text-align:left;width:100%;border:1px solid transparent;padding:10px 12px}
+.game+.game{margin-top:4px}
+.game[aria-current=true]{background:#f2f1ff;border-color:#aea5ee}
+.game span{display:block;font-size:12px;color:var(--soft);margin-bottom:5px}
+.team{font-size:14px;display:flex;gap:8px;align-items:center;line-height:1.6}
+.blue{color:var(--blue)}
+.red{color:var(--red)}
+.team b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.team strong{margin-left:auto;font-size:11px;letter-spacing:.06em}
+#page{font-size:13px;color:var(--soft)}
+.sides{grid-template-columns:1fr 1fr;text-align:center;margin:18px 0 10px;gap:6px}
+.sides div{border-radius:12px;padding:12px 8px;overflow-wrap:anywhere;display:flex;flex-direction:column}
+.sides .blue{background:#eff6ff}
+.sides .red{background:#fff3ef}
+.sides b{font-size:17px;margin-bottom:6px}
+.sides strong{margin-top:auto;font-size:27px;letter-spacing:-.04em}
+.sides span{font-size:12px;font-weight:650}
+.lineup{display:grid;grid-template-columns:1fr 82px 1fr;text-align:center;align-items:center;padding:6px 0;font-weight:600}
+.lineup+.lineup{border-top:1px solid #edf1f0}
+.picked{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.tabs{background:#eef2f2;border-radius:12px;padding:4px;margin:20px 0 12px;display:flex}
+.tabs button{flex:1;border:0;background:transparent;font-weight:650;font-size:14px;padding:0 4px}
+.tabs [aria-pressed=true]{background:white;box-shadow:0 1px 4px #21344420;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--soft);font-size:12px;font-weight:600}
+td,th{padding:10px 5px;text-align:right;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left;width:51%}
+td:not(:first-child){white-space:nowrap;font-weight:600}
+td small{display:block;font-size:12px}
+tr.active{background:#f2f1ff}
+.bar{height:5px;display:flex;background:#e79380;border-radius:5px;overflow:hidden;margin:5px 0 2px}
+.bar i{background:#3678be}
+#context, #note{margin-top:14px}
+summary{font-weight:650;padding:14px 18px}
+details p{margin:0 18px 14px;color:var(--soft);font-size:14px}
+#empty{padding:28px;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:360px){
+ .stats b{font-size:18px!important}
+ td,th{font-size:12px}
+ .lineup{grid-template-columns:1fr 68px 1fr}
+}
+@media(max-width:780px){
+ .layout{grid-template-columns:1fr}
+ .filters{grid-template-columns:1fr 1fr;gap:10px}
+ label:nth-child(3){grid-column:1/-1}
+ .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+ .stats label{grid-column:1/-1;grid-row:1}
+ .stats b{font-size:21px}
+ .stats small{font-size:12px}
+ section{padding:14px}
+ #back{display:inline-block}
+ header{padding-top:20px}
+ .sides b{font-size:16px}
+ .lineup{font-size:14px}
+ td,th{padding:9px 3px}
+ .game{padding:10px}
+}
+</style>
+<header><div>
+ <div class="kicker">League of Legends · Pro games</div>
+ <h1>Draft replay</h1>
+ <p id="range">Historical forecasts and final results</p>
+</div></header>
+<main>
+<noscript>Open this file in a browser with JavaScript enabled to explore the games.</noscript>
+<section>
+ <div class="row"><h2>Find a draft</h2><button id="clear">Reset filters</button></div>
+ <div class="filters">
+  <label>Season<select id="year"></select></label>
+  <label>League<select id="league"></select></label>
+  <label>Team<select id="team"></select></label>
+  <label>Champion<select id="champ"></select></label>
+  <label>Teammate<select id="ally"></select></label>
+ </div>
+ <div class="stats" aria-live="polite">
+  <div><small>Games</small><b id="count"></b></div>
+  <div><small>Accuracy</small><b id="accuracy"></b></div>
+  <div><small>Log loss</small><b id="loss"></b></div>
+  <label>Forecast model<select id="model"></select></label>
+ </div>
+ <p id="sideRate" class="muted" hidden></p>
+</section>
+<div id="empty" hidden>No games match this combination. Check that both champions played for the selected team, or reset the filters.</div>
+<div class="layout" id="layout">
+ <section id="matches">
+  <div class="row"><h2>Matches</h2><small>Newest first</small></div>
+  <div id="list"></div>
+  <div class="row"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+ </section>
+ <section id="detail" tabindex="-1">
+  <div class="row"><button id="back">↑ Matches</button><small id="gameMeta"></small></div>
+  <div class="sides" id="sides"></div>
+  <div id="draft"></div>
+  <div class="tabs">
+   <button id="one">This game</button>
+   <button id="all">Filtered games</button>
+  </div>
+  <table><thead id="heads"></thead><tbody id="results"></tbody></table>
+  <p class="muted" id="note"></p>
+  <p class="muted" id="context"></p>
+ </section>
+</div>
+<details><summary>How to read this replay</summary>
+ <p>Choose a model to see its accuracy and average log loss across the filtered games. Lower log loss rewards better probability estimates. A forecast of exactly 50% counts as a Blue pick. The model comparison below each draft switches between this game and all filtered games.</p>
+ <p>When you select a team and champions, they must appear together on the same side. Either champion can occupy any position. The lineup uses final roles for display. The picks models only see the unordered draft and historical data. The team controls also use ratings from past results. The two exploratory models remove the part of the pair score that individual champions can explain. They were developed after seeing these results.</p>
+ <p>Each weekly forecast uses only completed series with one full calendar day clear. Results come from a historical replay of Oracle’s Elixir data. Small filtered samples can be misleading. Some Bayesian parameters mixed slowly across chains. Treat the M6 intervals as approximate. All data and calculations stay in this file.</p>
+</details>
+</main>
+<script id="data" type="application/json">__REPLAY__</script>
+<script>
+"use strict";
+const {models,games} = JSON.parse(document.getElementById("data").textContent);
+const keys = Object.keys(models), $ = id => document.getElementById(id);
+const escapeText = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const pct = p => (100*p).toFixed(1)+"%";
+const accuracy = p => (100*p).toFixed(3)+"%";
+const integer = n => n.toLocaleString("en-US");
+const pageSize = 7;
+let filtered = [], scores = [], index = 0, aggregate = false;
+
+function options(id, values, placeholder) {
+  $(id).add(new Option(placeholder,""));
+  for (const v of [...new Set(values)].sort((a,b)=>a.localeCompare(b))) $(id).add(new Option(v,v));
+}
+$("range").textContent = integer(games.length)+" games · "+games.at(-1).date+" to "+games[0].date;
+options("year", games.map(g=>g.date.slice(0,4)), "All years");
+options("league", games.map(g=>g.league), "All leagues");
+options("team", games.flatMap(g=>[g.blue,g.red]), "All teams");
+const pool = games.flatMap(g=>g.picks);
+options("champ", pool, "Any pick");
+options("ally", pool, "Any ally");
+keys.forEach((key,i)=>$("model").add(new Option(/^M[0-6]$/.test(key)?key+" · "+models[key]:models[key],i)));
+$("model").value = keys.indexOf("M2");
+
+function summarize(i) {
+  let wins = 0, loss = 0;
+  for (const g of filtered) {
+    const p = g.p[i];
+    wins += Number(p>=0.5)===g.win ? 1 : 0;
+    loss -= Math.log(Math.max(1e-15,g.win?p:1-p));
+  }
+  return [wins / filtered.length,loss / filtered.length];
+}
+function filter() {
+  const [year,league,team,champ,ally] = ["year","league","team","champ","ally"].map(id=>$(id).value);
+  if (champ && champ===ally) $("ally").value="";
+  for (const opt of $("ally").options) opt.disabled = Boolean(champ && opt.value===champ);
+  const picks = [champ,$("ally").value].filter(Boolean);
+  filtered = games.filter(g=>{
+    if (!g.date.startsWith(year) || (league && g.league!==league)) return false;
+    return [g.blue,g.red].some((name,side)=>
+      (!team || team===name) && picks.every(c=>g.picks.slice(side*5,side*5+5).includes(c)));
+  });
+  const showRate = filtered.length && (picks.length || team);
+  $("sideRate").hidden = !showRate;
+  if(showRate) {
+    const wins = filtered.filter(g=>team ? (g.win?g.blue:g.red)===team :
+      g.picks.slice(g.win?0:5,g.win?5:10).includes(picks[0])).length;
+    const subject = [team, ...picks].filter(Boolean).join(" · ");
+    $("sideRate").textContent = subject+" won "+integer(wins)+" of "+integer(filtered.length)+" games ("+pct(wins/filtered.length)+").";
+  }
+  index = 0;
+  $("count").textContent = integer(filtered.length);
+  $("empty").hidden = Boolean(filtered.length);
+  $("layout").hidden = !filtered.length;
+  scores = filtered.length ? keys.map((_,i)=>summarize(i)) : [];
+  render();
+}
+function render() {
+  const stat = scores[+$("model").value];
+  $("accuracy").textContent = stat?accuracy(stat[0]):"—";
+  $("loss").textContent = stat?stat[1].toFixed(5):"—";
+  if (!stat) return;
+  const start = Math.floor(index/pageSize)*pageSize;
+  const end = Math.min(start+pageSize,filtered.length);
+  $("prev").disabled = start===0;
+  $("next").disabled = end===filtered.length;
+  $("page").textContent = integer(start+1)+"–"+integer(end)+" of "+integer(filtered.length);
+  $("list").replaceChildren();
+  filtered.slice(start,end).forEach((g,i)=>{
+    const button = document.createElement("button");
+    button.className="game";
+    button.setAttribute("aria-current",String(index===start+i));
+    button.innerHTML = '<span>'+escapeText(g.date)+' · '+escapeText(g.league)+' · Patch '+escapeText(g.patch)+'</span>'+
+      ["blue","red"].map((side,s)=>'<div class="team '+side+'"><b>'+escapeText(g[side])+'</b>'+
+        (g.win===1-s?'<strong>WON</strong>':'')+'</div>').join("");
+    button.onclick = ()=>{
+      index=start+i; aggregate=false; render();
+      if (matchMedia("(max-width:780px)").matches) $("detail").scrollIntoView();
+    };
+    $("list").append(button);
+  });
+  detail();
+}
+function detail() {
+  const g=filtered[index], m=+$("model").value, p=g.p[m];
+  $("gameMeta").textContent = [g.date,g.league,"Patch "+g.patch].join(" · ");
+  $("sides").innerHTML = ["blue","red"].map((side,s)=>
+    '<div class="'+side+'"><span>'+(s?"RED":"BLUE")+(g.win===1-s?" · WON":" · LOST")+
+    '</span><b>'+escapeText(g[side])+'</b><strong>'+pct(s?1-p:p)+'</strong>'+
+    '<span>'+escapeText(/^M[0-6]$/.test(keys[m])?keys[m]:models[keys[m]])+' forecast</span></div>').join("");
+  const pick = c => '<span class="'+([$("champ").value,$("ally").value].includes(c)?"picked":"")+'">'+escapeText(c)+'</span>';
+  $("draft").innerHTML = ["Top","Jungle","Mid","Bottom","Support"].map((role,i)=>
+    '<div class="lineup">'+pick(g.picks[i])+'<small>'+role+'</small>'+pick(g.picks[i+5])+'</div>').join("");
+  $("one").setAttribute("aria-pressed",String(!aggregate));
+  $("all").setAttribute("aria-pressed",String(aggregate));
+  $("heads").innerHTML = "<tr><th>Forecast</th>"+(aggregate?
+    "<th>Accuracy</th><th>Log loss</th>":"<th>Blue win</th><th>Pick</th>")+"</tr>";
+  $("results").innerHTML = keys.map((key,i)=>{
+    const label = /^M[0-6]$/.test(key) ? key+"<small>"+models[key]+"</small>":models[key];
+    const prob=g.p[i], blue=prob>=0.5;
+    const cells = aggregate ? '<td>'+accuracy(scores[i][0])+'</td><td>'+scores[i][1].toFixed(5)+'</td>' :
+      '<td>'+pct(prob)+'<div class="bar"><i style="width:'+100*prob+'%"></i></div></td>'+
+      '<td class="'+(blue?"blue":"red")+'">'+(blue?"Blue":"Red")+(Number(blue)===g.win?" ✓":"")+'</td>';
+    return '<tr class="'+(i===m?"active":"")+'"><td>'+label+'</td>'+cells+'</tr>';
+  }).join("");
+  $("note").textContent = aggregate ? integer(filtered.length)+" games · Lower log loss is better." :
+    "✓ Correct winner. "+(g.interval?"The M6 95% credible interval for Blue’s win probability is "+g.interval.map(pct).join("–")+".":"");
+  $("context").textContent = "Forecast week beginning "+g.cutoff+" · Game "+g.gameid;
+}
+for (const id of ["year","league","team","champ","ally"]) $(id).onchange=filter;
+$("clear").onclick=()=>{for (const id of ["year","league","team","champ","ally"]) $(id).value="";filter()};
+$("model").onchange=render;
+$("one").onclick=()=>{aggregate=false;detail()};
+$("all").onclick=()=>{aggregate=true;detail()};
+$("back").onclick=()=>$("matches").scrollIntoView();
+for (const [id,d] of [["prev",-1],["next",1]]) $(id).onclick=()=>{
+  index=(Math.floor(index/pageSize)+d)*pageSize; render(); $("matches").scrollIntoView();
+};
+filter();
+</script>
+</html>
