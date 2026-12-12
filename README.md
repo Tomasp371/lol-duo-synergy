@@ -1,5 +1,7 @@
 # League of Legends Pro-Play Duo Synergy & Winrate Lift Analyzer
 
+**Forecasting branch** · [Run the M0–M2 models and inspect the 20,000-game test](reports/m0-m2/README.md). The patch-weighted model predicted 55.145% of winners correctly. The original duo analysis follows below.
+
 Quantifies which **Bot + Support** and **Mid + Jungle** champion pairings in professional League of Legends outperform their champions' winrates with *other* partners—and which combinations underperform their individual baselines.
 
 > **2026 Snapshot:** Across **99,510 player records** from **9,951 pro matches** (44 global leagues, Oracle's Elixir 2026 data), **468 duos** (`195` Bot + Support, `273` Mid + Jungle) met all eligibility thresholds. The standout finding: raw popularity and raw winrate routinely mislead—the #1 most-played Bot duo (`Yunara + Lulu`, 1,126 games) posted **`-3.4%` smoothed lift** (`-13.4%` in Tier-1), while `Kalista + Renata Glasc` posted **`+26.0%` lift in Tier-1** despite a flat `50.0%` raw winrate (`19.4%` expected when separated).

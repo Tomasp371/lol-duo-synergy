@@ -13,3 +13,8 @@ __pycache__/
 # OS / editor artifacts
 .DS_Store
 Thumbs.db
+
+# Local forecasting inputs and per-game experimental outputs
+data/**/*.csv
+data/**/*.parquet
+runs/
