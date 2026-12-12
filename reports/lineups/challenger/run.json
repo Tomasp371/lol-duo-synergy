@@ -1,0 +1,32 @@
+{
+  "source": "gptilt/lol-basic-matches-challenger-10k",
+  "files": {
+    "matches/region_americas-00000.parquet": "838bf3d9c18042617a1c642c96cf5c2922edf6b06ea60a4555b2811ea1f087d3",
+    "matches/region_asia-00000.parquet": "7e6c2484d6a19100e950f600a255d9331a6626ade093c5e2a1ddc55273fae906",
+    "matches/region_europe-00000.parquet": "4fad6f0e1e8365eba5a2510572b8f19609362ea0954573016ef5a3d49f93a037",
+    "participants/region_americas-00000.parquet": "8897bdf1cb56c3323a06fb35405da3c85da80556c528790d7d5f300ad97e36e5",
+    "participants/region_asia-00000.parquet": "76c8358c99010cae945c6c893acc9e5f5b694049d4cf345700dabc704c3c827c",
+    "participants/region_europe-00000.parquet": "118fc55c69fd15e842b77b1275ffefd0ebf378ba846b5d318078ee8777c030d8"
+  },
+  "history": 854,
+  "scored": 9042,
+  "weeks": 7,
+  "exclusions": {
+    "early_end": 94,
+    "under_five_minutes": 11,
+    "incomplete_roles": 1
+  },
+  "platforms": {
+    "KR": 2480,
+    "EUW1": 1409,
+    "NA1": 1282,
+    "EUN1": 999,
+    "TR1": 899,
+    "BR1": 884,
+    "JP1": 827,
+    "LA1": 589,
+    "LA2": 527
+  },
+  "start": "2025-02-17 13:43:29.211000+00:00",
+  "end": "2025-05-16 09:51:37.588000+00:00"
+}

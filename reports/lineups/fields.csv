@@ -1,0 +1,331 @@
+group,field,row_type,present,rows,coverage
+combat and economy,assists,player,1024310,1024310,1.0
+combat and economy,assists,team,204862,204862,1.0
+combat and economy,chemtechs,player,0,1024310,0.0
+combat and economy,chemtechs,team,98714,204862,0.48185607872616687
+combat and economy,ckpm,player,1024310,1024310,1.0
+combat and economy,ckpm,team,204862,204862,1.0
+combat and economy,clouds,player,0,1024310,0.0
+combat and economy,clouds,team,184686,204862,0.9015141900401246
+combat and economy,cspm,player,1022790,1024310,0.998516074235339
+combat and economy,cspm,team,184298,204862,0.8996202321562808
+combat and economy,damagemitigatedperminute,player,923570,1024310,0.9016508674131855
+combat and economy,damagemitigatedperminute,team,184714,204862,0.9016508674131855
+combat and economy,damageshare,player,1023360,1024310,0.9990725463970869
+combat and economy,damageshare,team,0,204862,0.0
+combat and economy,damagetakenperminute,player,1023360,1024310,0.9990725463970869
+combat and economy,damagetakenperminute,team,204682,204862,0.9991213597446086
+combat and economy,damagetochampions,player,1023360,1024310,0.9990725463970869
+combat and economy,damagetochampions,team,204682,204862,0.9991213597446086
+combat and economy,deaths,player,1024310,1024310,1.0
+combat and economy,deaths,team,204862,204862,1.0
+combat and economy,doublekills,player,929400,1024310,0.9073425037342211
+combat and economy,doublekills,team,185880,204862,0.9073425037342211
+combat and economy,dpm,player,1023360,1024310,0.9990725463970869
+combat and economy,dpm,team,204682,204862,0.9991213597446086
+combat and economy,earned gpm,player,1022255,1024310,0.9979937714168562
+combat and economy,earned gpm,team,204483,204862,0.9981499741289258
+combat and economy,earnedgold,player,1022255,1024310,0.9979937714168562
+combat and economy,earnedgold,team,204483,204862,0.9981499741289258
+combat and economy,earnedgoldshare,player,1023260,1024310,0.9989749197020433
+combat and economy,earnedgoldshare,team,0,204862,0.0
+combat and economy,firstblood,player,900370,1024310,0.8790014741630952
+combat and economy,firstblood,team,203968,204862,0.9956360867315559
+combat and economy,firstbloodassist,player,926050,1024310,0.9040720094502641
+combat and economy,firstbloodassist,team,0,204862,0.0
+combat and economy,firstbloodkill,player,1022390,1024310,0.9981255674551649
+combat and economy,firstbloodkill,team,0,204862,0.0
+combat and economy,firstbloodvictim,player,926050,1024310,0.9040720094502641
+combat and economy,firstbloodvictim,team,0,204862,0.0
+combat and economy,goldspent,player,996970,1024310,0.9733088615751091
+combat and economy,goldspent,team,199394,204862,0.9733088615751091
+combat and economy,gpr,player,0,1024310,0.0
+combat and economy,gpr,team,185226,204862,0.9041501108062989
+combat and economy,gspd,player,0,1024310,0.0
+combat and economy,gspd,team,199394,204862,0.9733088615751091
+combat and economy,hextechs,player,0,1024310,0.0
+combat and economy,hextechs,team,98714,204862,0.48185607872616687
+combat and economy,infernals,player,0,1024310,0.0
+combat and economy,infernals,team,184686,204862,0.9015141900401246
+combat and economy,kills,player,1024310,1024310,1.0
+combat and economy,kills,team,204862,204862,1.0
+combat and economy,minionkills,player,1021860,1024310,0.9976081459714344
+combat and economy,minionkills,team,184128,204862,0.8987904052484111
+combat and economy,monsterkills,player,1023360,1024310,0.9990725463970869
+combat and economy,monsterkills,team,204682,204862,0.9991213597446086
+combat and economy,monsterkillsenemyjungle,player,530200,1024310,0.5176167371205983
+combat and economy,monsterkillsenemyjungle,team,106050,204862,0.51766555046812
+combat and economy,monsterkillsownjungle,player,530200,1024310,0.5176167371205983
+combat and economy,monsterkillsownjungle,team,106050,204862,0.51766555046812
+combat and economy,mountains,player,0,1024310,0.0
+combat and economy,mountains,team,184686,204862,0.9015141900401246
+combat and economy,oceans,player,0,1024310,0.0
+combat and economy,oceans,team,184686,204862,0.9015141900401246
+combat and economy,pentakills,player,953280,1024310,0.9306557585106071
+combat and economy,pentakills,team,180066,204862,0.8789624234850778
+combat and economy,quadrakills,player,953280,1024310,0.9306557585106071
+combat and economy,quadrakills,team,180066,204862,0.8789624234850778
+combat and economy,team kpm,player,1024310,1024310,1.0
+combat and economy,team kpm,team,204862,204862,1.0
+combat and economy,teamdeaths,player,1024310,1024310,1.0
+combat and economy,teamdeaths,team,204862,204862,1.0
+combat and economy,teamkills,player,1024310,1024310,1.0
+combat and economy,teamkills,team,204862,204862,1.0
+combat and economy,total cs,player,1024300,1024310,0.9999902373304956
+combat and economy,total cs,team,10772,204862,0.052581737950425166
+combat and economy,totalgold,player,1023260,1024310,0.9989749197020433
+combat and economy,totalgold,team,204652,204862,0.9989749197020433
+combat and economy,triplekills,player,929400,1024310,0.9073425037342211
+combat and economy,triplekills,team,185880,204862,0.9073425037342211
+draft,ban1,player,1002530,1024310,0.9787369058195273
+draft,ban1,team,200506,204862,0.9787369058195273
+draft,ban2,player,1004500,1024310,0.9806601517118841
+draft,ban2,team,200900,204862,0.9806601517118841
+draft,ban3,player,1003250,1024310,0.9794398180238404
+draft,ban3,team,200650,204862,0.9794398180238404
+draft,ban4,player,939195,1024310,0.9169050385137312
+draft,ban4,team,187839,204862,0.9169050385137312
+draft,ban5,player,937335,1024310,0.9150891819859223
+draft,ban5,team,187467,204862,0.9150891819859223
+draft,champion,player,1024310,1024310,1.0
+draft,champion,team,0,204862,0.0
+draft,firstPick,player,834360,1024310,0.8145580927648857
+draft,firstPick,team,166872,204862,0.8145580927648857
+draft,pick1,player,0,1024310,0.0
+draft,pick1,team,166634,204862,0.8133963350938681
+draft,pick2,player,0,1024310,0.0
+draft,pick2,team,166634,204862,0.8133963350938681
+draft,pick3,player,0,1024310,0.0
+draft,pick3,team,166634,204862,0.8133963350938681
+draft,pick4,player,0,1024310,0.0
+draft,pick4,team,166634,204862,0.8133963350938681
+draft,pick5,player,0,1024310,0.0
+draft,pick5,team,166634,204862,0.8133963350938681
+event metadata,datacompleteness,player,1024310,1024310,1.0
+event metadata,datacompleteness,team,204862,204862,1.0
+event metadata,date,player,1024310,1024310,1.0
+event metadata,date,team,204862,204862,1.0
+event metadata,game,player,1024310,1024310,1.0
+event metadata,game,team,204862,204862,1.0
+event metadata,gameid,player,1024310,1024310,1.0
+event metadata,gameid,team,204862,204862,1.0
+event metadata,league,player,1024310,1024310,1.0
+event metadata,league,team,204862,204862,1.0
+event metadata,patch,player,1024310,1024310,1.0
+event metadata,patch,team,204862,204862,1.0
+event metadata,playoffs,player,1024310,1024310,1.0
+event metadata,playoffs,team,204862,204862,1.0
+event metadata,split,player,822210,1024310,0.8026964493171013
+event metadata,split,team,164442,204862,0.8026964493171013
+event metadata,url,player,549950,1024310,0.5368980093916881
+event metadata,url,team,109990,204862,0.5368980093916881
+event metadata,year,player,1024310,1024310,1.0
+event metadata,year,team,204862,204862,1.0
+lineup and role,participantid,player,1024310,1024310,1.0
+lineup and role,participantid,team,204862,204862,1.0
+lineup and role,playerid,player,1015992,1024310,0.9918794115062822
+lineup and role,playerid,team,0,204862,0.0
+lineup and role,playername,player,1024310,1024310,1.0
+lineup and role,playername,team,0,204862,0.0
+lineup and role,position,player,1024310,1024310,1.0
+lineup and role,position,team,204862,204862,1.0
+lineup and role,side,player,1024310,1024310,1.0
+lineup and role,side,team,204862,204862,1.0
+lineup and role,teamid,player,1010835,1024310,0.9868448028428893
+lineup and role,teamid,team,202167,204862,0.9868448028428893
+lineup and role,teamname,player,1024310,1024310,1.0
+lineup and role,teamname,team,204862,204862,1.0
+objectives,atakhans,player,0,1024310,0.0
+objectives,atakhans,team,34416,204862,0.16799601683084223
+objectives,barons,player,475950,1024310,0.4646542550595035
+objectives,barons,team,204664,204862,0.9990334957190694
+objectives,damagetotowers,player,923570,1024310,0.9016508674131855
+objectives,damagetotowers,team,184714,204862,0.9016508674131855
+objectives,dragons,player,0,1024310,0.0
+objectives,dragons,team,204862,204862,1.0
+objectives,dragons (type unknown),player,0,1024310,0.0
+objectives,dragons (type unknown),team,26226,204862,0.12801788521053198
+objectives,elders,player,0,1024310,0.0
+objectives,elders,team,184686,204862,0.9015141900401246
+objectives,elementaldrakes,player,0,1024310,0.0
+objectives,elementaldrakes,team,98714,204862,0.48185607872616687
+objectives,firstbaron,player,0,1024310,0.0
+objectives,firstbaron,team,184360,204862,0.8999228749109156
+objectives,firstdragon,player,0,1024310,0.0
+objectives,firstdragon,team,191848,204862,0.9364743095351993
+objectives,firstherald,player,0,1024310,0.0
+objectives,firstherald,team,180072,204862,0.8789917114935908
+objectives,firstmidtower,player,0,1024310,0.0
+objectives,firstmidtower,team,185168,204862,0.9038669933906728
+objectives,firsttothreetowers,player,0,1024310,0.0
+objectives,firsttothreetowers,team,185238,204862,0.904208686823325
+objectives,firsttower,player,0,1024310,0.0
+objectives,firsttower,team,196552,204862,0.9594361082094288
+objectives,heralds,player,0,1024310,0.0
+objectives,heralds,team,181552,204862,0.8862160869268093
+objectives,inhibitors,player,856000,1024310,0.8356845095722975
+objectives,inhibitors,team,198920,204862,0.9709951089025783
+objectives,opp_atakhans,player,0,1024310,0.0
+objectives,opp_atakhans,team,34416,204862,0.16799601683084223
+objectives,opp_barons,player,475950,1024310,0.4646542550595035
+objectives,opp_barons,team,204664,204862,0.9990334957190694
+objectives,opp_dragons,player,0,1024310,0.0
+objectives,opp_dragons,team,204862,204862,1.0
+objectives,opp_elders,player,0,1024310,0.0
+objectives,opp_elders,team,184686,204862,0.9015141900401246
+objectives,opp_elementaldrakes,player,0,1024310,0.0
+objectives,opp_elementaldrakes,team,98714,204862,0.48185607872616687
+objectives,opp_heralds,player,0,1024310,0.0
+objectives,opp_heralds,team,181552,204862,0.8862160869268093
+objectives,opp_inhibitors,player,856000,1024310,0.8356845095722975
+objectives,opp_inhibitors,team,198920,204862,0.9709951089025783
+objectives,opp_towers,player,0,1024310,0.0
+objectives,opp_towers,team,204862,204862,1.0
+objectives,opp_turretplates,player,0,1024310,0.0
+objectives,opp_turretplates,team,98714,204862,0.48185607872616687
+objectives,opp_void_grubs,player,0,1024310,0.0
+objectives,opp_void_grubs,team,62476,204862,0.3049662699768625
+objectives,towers,player,0,1024310,0.0
+objectives,towers,team,204862,204862,1.0
+objectives,turretplates,player,0,1024310,0.0
+objectives,turretplates,team,98714,204862,0.48185607872616687
+objectives,void_grubs,player,0,1024310,0.0
+objectives,void_grubs,team,62476,204862,0.3049662699768625
+outcome and duration,gamelength,player,1024310,1024310,1.0
+outcome and duration,gamelength,team,204862,204862,1.0
+outcome and duration,result,player,1024310,1024310,1.0
+outcome and duration,result,team,204862,204862,1.0
+timed game state,assistsat10,player,925960,1024310,0.9039841454247249
+timed game state,assistsat10,team,185192,204862,0.9039841454247249
+timed game state,assistsat15,player,925900,1024310,0.9039255694076989
+timed game state,assistsat15,team,185180,204862,0.9039255694076989
+timed game state,assistsat20,player,922740,1024310,0.9008405658443245
+timed game state,assistsat20,team,184548,204862,0.9008405658443245
+timed game state,assistsat25,player,862780,1024310,0.8423035994962462
+timed game state,assistsat25,team,172556,204862,0.8423035994962462
+timed game state,csat10,player,925960,1024310,0.9039841454247249
+timed game state,csat10,team,185192,204862,0.9039841454247249
+timed game state,csat15,player,925900,1024310,0.9039255694076989
+timed game state,csat15,team,185180,204862,0.9039255694076989
+timed game state,csat20,player,922740,1024310,0.9008405658443245
+timed game state,csat20,team,184548,204862,0.9008405658443245
+timed game state,csat25,player,862780,1024310,0.8423035994962462
+timed game state,csat25,team,172556,204862,0.8423035994962462
+timed game state,csdiffat10,player,925960,1024310,0.9039841454247249
+timed game state,csdiffat10,team,185192,204862,0.9039841454247249
+timed game state,csdiffat15,player,925900,1024310,0.9039255694076989
+timed game state,csdiffat15,team,185180,204862,0.9039255694076989
+timed game state,csdiffat20,player,922740,1024310,0.9008405658443245
+timed game state,csdiffat20,team,184548,204862,0.9008405658443245
+timed game state,csdiffat25,player,862780,1024310,0.8423035994962462
+timed game state,csdiffat25,team,172556,204862,0.8423035994962462
+timed game state,deathsat10,player,925960,1024310,0.9039841454247249
+timed game state,deathsat10,team,185192,204862,0.9039841454247249
+timed game state,deathsat15,player,925900,1024310,0.9039255694076989
+timed game state,deathsat15,team,185180,204862,0.9039255694076989
+timed game state,deathsat20,player,922740,1024310,0.9008405658443245
+timed game state,deathsat20,team,184548,204862,0.9008405658443245
+timed game state,deathsat25,player,862780,1024310,0.8423035994962462
+timed game state,deathsat25,team,172556,204862,0.8423035994962462
+timed game state,goldat10,player,925960,1024310,0.9039841454247249
+timed game state,goldat10,team,185192,204862,0.9039841454247249
+timed game state,goldat15,player,925900,1024310,0.9039255694076989
+timed game state,goldat15,team,185180,204862,0.9039255694076989
+timed game state,goldat20,player,922740,1024310,0.9008405658443245
+timed game state,goldat20,team,184548,204862,0.9008405658443245
+timed game state,goldat25,player,862780,1024310,0.8423035994962462
+timed game state,goldat25,team,172556,204862,0.8423035994962462
+timed game state,golddiffat10,player,925960,1024310,0.9039841454247249
+timed game state,golddiffat10,team,185192,204862,0.9039841454247249
+timed game state,golddiffat15,player,925900,1024310,0.9039255694076989
+timed game state,golddiffat15,team,185180,204862,0.9039255694076989
+timed game state,golddiffat20,player,922740,1024310,0.9008405658443245
+timed game state,golddiffat20,team,184548,204862,0.9008405658443245
+timed game state,golddiffat25,player,862780,1024310,0.8423035994962462
+timed game state,golddiffat25,team,172556,204862,0.8423035994962462
+timed game state,killsat10,player,925960,1024310,0.9039841454247249
+timed game state,killsat10,team,185192,204862,0.9039841454247249
+timed game state,killsat15,player,925900,1024310,0.9039255694076989
+timed game state,killsat15,team,185180,204862,0.9039255694076989
+timed game state,killsat20,player,922740,1024310,0.9008405658443245
+timed game state,killsat20,team,184548,204862,0.9008405658443245
+timed game state,killsat25,player,862780,1024310,0.8423035994962462
+timed game state,killsat25,team,172556,204862,0.8423035994962462
+timed game state,opp_assistsat10,player,925960,1024310,0.9039841454247249
+timed game state,opp_assistsat10,team,185192,204862,0.9039841454247249
+timed game state,opp_assistsat15,player,925900,1024310,0.9039255694076989
+timed game state,opp_assistsat15,team,185180,204862,0.9039255694076989
+timed game state,opp_assistsat20,player,922740,1024310,0.9008405658443245
+timed game state,opp_assistsat20,team,184548,204862,0.9008405658443245
+timed game state,opp_assistsat25,player,862780,1024310,0.8423035994962462
+timed game state,opp_assistsat25,team,172556,204862,0.8423035994962462
+timed game state,opp_csat10,player,925960,1024310,0.9039841454247249
+timed game state,opp_csat10,team,185192,204862,0.9039841454247249
+timed game state,opp_csat15,player,925900,1024310,0.9039255694076989
+timed game state,opp_csat15,team,185180,204862,0.9039255694076989
+timed game state,opp_csat20,player,922740,1024310,0.9008405658443245
+timed game state,opp_csat20,team,184548,204862,0.9008405658443245
+timed game state,opp_csat25,player,862780,1024310,0.8423035994962462
+timed game state,opp_csat25,team,172556,204862,0.8423035994962462
+timed game state,opp_deathsat10,player,925960,1024310,0.9039841454247249
+timed game state,opp_deathsat10,team,185192,204862,0.9039841454247249
+timed game state,opp_deathsat15,player,925900,1024310,0.9039255694076989
+timed game state,opp_deathsat15,team,185180,204862,0.9039255694076989
+timed game state,opp_deathsat20,player,922740,1024310,0.9008405658443245
+timed game state,opp_deathsat20,team,184548,204862,0.9008405658443245
+timed game state,opp_deathsat25,player,862780,1024310,0.8423035994962462
+timed game state,opp_deathsat25,team,172556,204862,0.8423035994962462
+timed game state,opp_goldat10,player,925960,1024310,0.9039841454247249
+timed game state,opp_goldat10,team,185192,204862,0.9039841454247249
+timed game state,opp_goldat15,player,925900,1024310,0.9039255694076989
+timed game state,opp_goldat15,team,185180,204862,0.9039255694076989
+timed game state,opp_goldat20,player,922740,1024310,0.9008405658443245
+timed game state,opp_goldat20,team,184548,204862,0.9008405658443245
+timed game state,opp_goldat25,player,862780,1024310,0.8423035994962462
+timed game state,opp_goldat25,team,172556,204862,0.8423035994962462
+timed game state,opp_killsat10,player,925960,1024310,0.9039841454247249
+timed game state,opp_killsat10,team,185192,204862,0.9039841454247249
+timed game state,opp_killsat15,player,925900,1024310,0.9039255694076989
+timed game state,opp_killsat15,team,185180,204862,0.9039255694076989
+timed game state,opp_killsat20,player,922740,1024310,0.9008405658443245
+timed game state,opp_killsat20,team,184548,204862,0.9008405658443245
+timed game state,opp_killsat25,player,862780,1024310,0.8423035994962462
+timed game state,opp_killsat25,team,172556,204862,0.8423035994962462
+timed game state,opp_xpat10,player,925960,1024310,0.9039841454247249
+timed game state,opp_xpat10,team,185192,204862,0.9039841454247249
+timed game state,opp_xpat15,player,925900,1024310,0.9039255694076989
+timed game state,opp_xpat15,team,185180,204862,0.9039255694076989
+timed game state,opp_xpat20,player,922740,1024310,0.9008405658443245
+timed game state,opp_xpat20,team,184548,204862,0.9008405658443245
+timed game state,opp_xpat25,player,862780,1024310,0.8423035994962462
+timed game state,opp_xpat25,team,172556,204862,0.8423035994962462
+timed game state,xpat10,player,925960,1024310,0.9039841454247249
+timed game state,xpat10,team,185192,204862,0.9039841454247249
+timed game state,xpat15,player,925900,1024310,0.9039255694076989
+timed game state,xpat15,team,185180,204862,0.9039255694076989
+timed game state,xpat20,player,922740,1024310,0.9008405658443245
+timed game state,xpat20,team,184548,204862,0.9008405658443245
+timed game state,xpat25,player,862780,1024310,0.8423035994962462
+timed game state,xpat25,team,172556,204862,0.8423035994962462
+timed game state,xpdiffat10,player,925960,1024310,0.9039841454247249
+timed game state,xpdiffat10,team,185192,204862,0.9039841454247249
+timed game state,xpdiffat15,player,925900,1024310,0.9039255694076989
+timed game state,xpdiffat15,team,185180,204862,0.9039255694076989
+timed game state,xpdiffat20,player,922740,1024310,0.9008405658443245
+timed game state,xpdiffat20,team,184548,204862,0.9008405658443245
+timed game state,xpdiffat25,player,862780,1024310,0.8423035994962462
+timed game state,xpdiffat25,team,172556,204862,0.8423035994962462
+vision,controlwardsbought,player,1023300,1024310,0.9990139703800607
+vision,controlwardsbought,team,204670,204862,0.9990627837275825
+vision,visionscore,player,966510,1024310,0.9435717702648613
+vision,visionscore,team,193302,204862,0.9435717702648613
+vision,vspm,player,966510,1024310,0.9435717702648613
+vision,vspm,team,193302,204862,0.9435717702648613
+vision,wardskilled,player,1023360,1024310,0.9990725463970869
+vision,wardskilled,team,204682,204862,0.9991213597446086
+vision,wardsplaced,player,1023360,1024310,0.9990725463970869
+vision,wardsplaced,team,204682,204862,0.9991213597446086
+vision,wcpm,player,1023360,1024310,0.9990725463970869
+vision,wcpm,team,204682,204862,0.9991213597446086
+vision,wpm,player,1023360,1024310,0.9990725463970869
+vision,wpm,team,204682,204862,0.9991213597446086

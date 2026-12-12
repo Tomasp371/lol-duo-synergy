@@ -1,0 +1,142 @@
+{
+  "team": {
+    "intercept": 0.11527950405453066,
+    "elo_gap": 2.679373460399374
+  },
+  "team_picks": {
+    "intercept": 0.10376968827056571,
+    "elo_gap": 2.653993441686149,
+    "pick_logit": 1.0675182659788927
+  },
+  "adjusted_draft": {
+    "intercept": 0.10791373809666363,
+    "adjusted_picks": 1.1873586763462238
+  },
+  "matched_base": {
+    "intercept": 0.10331299299381844,
+    "elo_gap": 2.657548987182172,
+    "pick_logit": 1.0695067586159506
+  },
+  "M7": {
+    "intercept": 0.09748533574925936,
+    "elo_gap": 2.0779940919951483,
+    "pick_logit": 1.0175938465655945,
+    "experience": 0.4911113518951973
+  },
+  "team_form_only": {
+    "intercept": 0.09771951205470812,
+    "elo_gap": 1.4686949975744232,
+    "pick_logit": 1.0167712415355499,
+    "experience": 0.48559619809341587,
+    "team_form": 0.3560227944718089
+  },
+  "players": {
+    "intercept": 0.09811207252230165,
+    "elo_gap": 0.03189621138516596,
+    "pick_logit": 1.0002473199065085,
+    "experience": 0.41727916416459854,
+    "team_form": -0.24212832446787952,
+    "lineup_form": 1.0825731684464075
+  },
+  "M8": {
+    "intercept": 0.09820393512645216,
+    "elo_gap": 0.005192078284200259,
+    "pick_logit": 1.0005623653546256,
+    "experience": 0.42303861855718833,
+    "team_form": -0.2210287437948634,
+    "lineup_form": 1.0752389290601063,
+    "shared_games": -0.03693072564693091,
+    "roster_games": 0.03882335236556365
+  },
+  "opposite": {
+    "intercept": 0.09761436771939233,
+    "elo_gap": 0.005319301499949058,
+    "pick_logit": 0.9517768107528164,
+    "experience": 0.35836647120067183,
+    "team_form": -0.2212923590115519,
+    "lineup_form": 1.0599681478205796,
+    "shared_games": -0.04237229774450135,
+    "roster_games": 0.03701146049301282,
+    "opposite_comfort": 0.1601313782555315
+  },
+  "familiarity": {
+    "intercept": 0.09850276330434135,
+    "elo_gap": -0.002790161375031703,
+    "pick_logit": 1.018995961888267,
+    "experience": 0.39241442642561425,
+    "team_form": -0.21232295112023944,
+    "lineup_form": 1.0673908324530355,
+    "shared_games": -0.03826721326884655,
+    "roster_games": 0.03827011990863052,
+    "comfort": 0.06783654081469057
+  },
+  "M9": {
+    "intercept": 0.09754640238099367,
+    "elo_gap": -0.017420974695163176,
+    "pick_logit": 1.0163714027209845,
+    "experience": 0.3954027466999901,
+    "team_form": -0.18222779815406714,
+    "lineup_form": 1.0398912151253168,
+    "shared_games": -0.03770539671063536,
+    "roster_games": 0.03743255182164255,
+    "comfort": 0.061920745241750036,
+    "specialist": 0.10659393174799218
+  },
+  "M10": {
+    "intercept": 0.09653741943572838,
+    "elo_gap": 0.2972070865569805,
+    "pick_logit": 1.0016705195202624,
+    "experience": 0.36051405867712855,
+    "team_form": -0.30353962859351813,
+    "lineup_form": 0.7570994914275831,
+    "shared_games": -0.0290168382267606,
+    "roster_games": 0.03293475471665943,
+    "comfort": 0.058479870174590734,
+    "specialist": 0.1174052972932969,
+    "gold_form": 0.37489675436078346
+  },
+  "M11": {
+    "features": [
+      "elo_gap",
+      "pick_logit",
+      "experience",
+      "team_form",
+      "lineup_form",
+      "shared_games",
+      "roster_games",
+      "comfort",
+      "specialist",
+      "gold_form"
+    ],
+    "settings": {
+      "learning_rate": 0.06,
+      "max_iter": 120,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 150,
+      "l2_regularization": 10.0,
+      "early_stopping": false,
+      "random_state": 371
+    }
+  },
+  "no_picks": {
+    "intercept": 0.10758267279157403,
+    "elo_gap": 0.314179834025735,
+    "experience": 0.3902144154104609,
+    "team_form": -0.3502851171769787,
+    "lineup_form": 0.8021116880560472,
+    "shared_games": -0.027442725101812483,
+    "roster_games": 0.03388416473387812,
+    "gold_form": 0.38346880333935685
+  },
+  "known_roster_picks": {
+    "intercept": 0.09730792818641221,
+    "elo_gap": 0.32031573693230125,
+    "experience": 0.3865324083912512,
+    "team_form": -0.3448414673044526,
+    "lineup_form": 0.7953726379424557,
+    "shared_games": -0.028339280058860532,
+    "roster_games": 0.03437864381021194,
+    "gold_form": 0.3745684399466784,
+    "pick_logit": 0.9870113342701606
+  }
+}
