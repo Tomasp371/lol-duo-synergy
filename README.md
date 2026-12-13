@@ -1,6 +1,6 @@
 # League of Legends Pro-Play Duo Synergy & Winrate Lift Analyzer
 
-**Forecasting branch** · [Player models, data coverage and separate Challenger sample](reports/lineups/README.md) · [M0–M6 results on 20,000 professional games](reports/m0-m6/README.md) · [Score a draft or reproduce the replay](reports/m0-m6/METHODS.md) · [Original baselines](reports/m0-m2/README.md)
+**Forecasting branch** · [Collect Master, Grandmaster and Challenger games directly from Riot](reports/riot/README.md) · [Player models, data coverage and separate Challenger sample](reports/lineups/README.md) · [M0–M6 results on 20,000 professional games](reports/m0-m6/README.md) · [Score a draft or reproduce the replay](reports/m0-m6/METHODS.md) · [Original baselines](reports/m0-m2/README.md)
 
 Patch-weighted champion picks predicted 55.145% of winners. Adding those picks to a historical team rating raised accuracy from 61.825% to 62.455%. The known-roster model M10 reached 65.595% on the same 20,000 games. The Challenger-sourced sample is separate. The original duo analysis follows below.
 

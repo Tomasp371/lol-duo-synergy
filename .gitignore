@@ -18,3 +18,8 @@ Thumbs.db
 data/**/*.csv
 data/**/*.parquet
 runs/
+
+# Local keys and resumable Riot collection state
+.env
+.env.*
+*.sqlite3*

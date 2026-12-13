@@ -107,7 +107,7 @@ DISPLAY = {
 }
 
 
-def prepare(matches, players):
+def prepare(matches, players, *, source=SOURCE, league="Challenger-seeded", queue_verified=False):
     m = matches.set_index("matchId", verify_integrity=True).copy()
     if m.index.hasnans or set(m.index) != set(players.matchId):
         raise ValueError("Match identifiers differ between tables")
@@ -135,7 +135,7 @@ def prepare(matches, players):
     m = m[reason.eq("")].copy()
     p = p[p.matchId.isin(m.index)].copy()
     p["champion"] = p.championName.map(canonical)
-    wide = p.pivot(index="matchId", columns="slot", values="champion")[SLOTS]
+    wide = p.pivot(index="matchId", columns="slot", values="champion").reindex(columns=SLOTS)
     if not wide.nunique(axis=1).eq(10).all():
         raise ValueError("Champion normalization collision")
     m = m.join(wide)
@@ -151,10 +151,10 @@ def prepare(matches, players):
         return f"{major}.{minor:02d}"
 
     m["patch"] = m.gameVersion.map(patch_label)
-    m["league"] = "Challenger-seeded"
+    m["league"] = league
     m["rank_verified"] = False
-    m["queue_verified"] = False
-    m["source"] = SOURCE
+    m["queue_verified"] = queue_verified
+    m["source"] = source
     for field in ("blue_team", "red_team", "game_number"):
         m[field] = ""
     drop = ["gameStartTimestamp", "gameEndTimestamp", "winner_team_id", "endOfGameResult"]
